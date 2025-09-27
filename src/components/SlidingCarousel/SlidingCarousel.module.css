@@ -1,0 +1,292 @@
+.carouselContainer {
+  background-color: #121212;
+  padding: 100px 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carouselTrack {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  perspective: 1500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  position: absolute;
+  width: 268px;
+  height: 506px;
+  border-radius: 20px;
+  background-color: #202020;
+  color: white;
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.contentWrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.imagePlaceholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 204, 0, 0.1) 0%,
+    rgba(32, 32, 32, 0.8) 50%,
+    #202020 100%
+  );
+  background-size: cover;
+  z-index: 1;
+}
+
+.imagePlaceholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.centerCard {
+  width: 355px;
+  height: 543px;
+  color: #121212;
+}
+
+.dotsContainer {
+  margin-top: 50px;
+  display: flex;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #555;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.activeDot {
+  background-color: #ffcc00;
+  transform: scale(1.3);
+}
+
+/* Tablet Devices */
+@media screen and (max-width: 1024px) and (min-width: 768px) {
+  .carouselContainer {
+    padding: 80px 20px;
+    height: 90vh;
+  }
+
+  .carouselTrack {
+    height: 500px;
+    perspective: 1200px;
+  }
+
+  .card {
+    width: 220px;
+    height: 420px;
+    border-radius: 16px;
+  }
+
+  .centerCard {
+    width: 280px;
+    height: 480px;
+  }
+
+  .contentWrapper {
+    padding: 25px;
+  }
+
+  .dotsContainer {
+    margin-top: 50px;
+    gap: 8px;
+    z-index: 1000;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* Mobile Landscape */
+@media screen and (max-width: 767px) and (min-width: 481px) {
+  .carouselContainer {
+    padding: 60px 15px;
+    height: 85vh;
+  }
+
+  .carouselTrack {
+    height: 400px;
+    perspective: 1000px;
+  }
+
+  .card {
+    width: 180px;
+    height: 340px;
+    border-radius: 14px;
+  }
+
+  .centerCard {
+    width: 220px;
+    height: 380px;
+  }
+
+  .contentWrapper {
+    padding: 20px;
+  }
+
+  .dotsContainer {
+    margin-top: 50px;
+    gap: 7px;
+    z-index: 1000;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .activeDot {
+    transform: scale(1.2);
+  }
+}
+
+/* Mobile Potrait */
+@media screen and (max-width: 480px) {
+  .carouselContainer {
+    padding: 40px 10px;
+    height: 80vh;
+  }
+
+  .carouselTrack {
+    height: 350px;
+    perspective: 800px;
+  }
+
+  .card {
+    width: 150px;
+    height: 280px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .centerCard {
+    width: 190px;
+    height: 320px;
+  }
+
+  .contentWrapper {
+    padding: 15px;
+  }
+
+  .dotsContainer {
+    margin-top: 50px;
+    gap: 6px;
+    z-index: 1000;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .activeDot {
+    transform: scale(1.2);
+  }
+}
+
+/* Mobile Potrait */
+
+@media screen and (max-width: 319px) {
+  .carouselContainer {
+    padding: 30px 5px;
+    height: 75vh;
+  }
+
+  .carouselTrack {
+    height: 300px;
+    perspective: 600px;
+  }
+
+  .card {
+    width: 130px;
+    height: 240px;
+    border-radius: 10px;
+  }
+
+  .centerCard {
+    width: 160px;
+    height: 280px;
+  }
+
+  .contentWrapper {
+    padding: 12px;
+  }
+
+  .dotsContainer {
+    margin-top: 50px;
+    gap: 5px;
+    z-index: 1000;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .activeDot {
+    transform: scale(1.15);
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .carouselContainer {
+    padding: 20px 10px;
+    height: 95vh;
+  }
+
+  .carouselTrack {
+    height: 280px;
+  }
+
+  .card {
+    width: 120px;
+    height: 200px;
+  }
+
+  .centerCard {
+    width: 150px;
+    height: 240px;
+  }
+
+  .dotsContainer {
+    margin-top: 50px;
+    z-index: 1000;
+  }
+}
